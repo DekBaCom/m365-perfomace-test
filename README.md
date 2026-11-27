@@ -65,3 +65,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\Test-M365Latency.ps1 -TenantName 
 | ดาวน์โหลด | ดาวน์โหลดสคริปต์แต่ละไฟล์หรือทั้งชุด (zip) |
 
 **เปิดใช้งาน**: Settings > Pages > Build and deployment > Source: **Deploy from a branch** > Branch: **main** / **(root)** > Save
+
+---
+
+Contribute by Mr.Abdulloh Etaeluengoh

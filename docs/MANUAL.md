@@ -453,3 +453,7 @@ M365Latency_CL
 - การทดสอบ UDP ใช้ STUN binding request แบบไม่ยืนยันตัวตน จึงไม่ใช่การทดสอบคุณภาพการโทรเต็มรูปแบบ
 - อ่านเวลาโหลดของ add-in รายตัวไม่ได้ (Office เก็บเป็นข้อมูล binary ที่ไม่มีเอกสาร) จึงใช้การเทียบกับ safe mode แทน
 - สคริปต์ Intune ไม่ได้ sign in จึงไม่มีเทสกลุ่ม Service และไม่เปิดแอป
+
+---
+
+Contribute by Mr.Abdulloh Etaeluengoh

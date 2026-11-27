@@ -31,6 +31,9 @@
       M365Latency_CL
       | where TimeGenerated > ago(24h)
       | summarize avg(AvgMs), countif(Status in ('CRIT','DOWN')) by Service, bin(TimeGenerated, 1h)
+
+.NOTES
+    Contribute by Mr.Abdulloh Etaeluengoh
 #>
 
 # ---------------------------- settings ----------------------------

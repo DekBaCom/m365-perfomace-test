@@ -116,6 +116,9 @@
 
 .EXAMPLE
     .\Test-M365Latency.ps1 -NoGui -Samples 1 -CompareSafeMode -Include 'Outlook*','Office client*'
+
+.NOTES
+    Contribute by Mr.Abdulloh Etaeluengoh
 #>
 [CmdletBinding()]
 param(
@@ -1739,6 +1742,7 @@ $traceHtml
   Baseline is the median of the last 20 runs on this computer. Results describe this computer's path to Microsoft 365
   (ISP, VPN, proxy, DNS), not the service SLA.
 </p>
+<p class="note">Contribute by Mr.Abdulloh Etaeluengoh</p>
 </body>
 </html>
 "@
@@ -2060,7 +2064,7 @@ function Show-LatencyGui {
     $script:handle     = $null
 
     $form = New-Object System.Windows.Forms.Form
-    $form.Text          = 'Microsoft 365 Latency Monitor'
+    $form.Text          = 'Microsoft 365 Latency Monitor  |  Contribute by Mr.Abdulloh Etaeluengoh'
     $form.Size          = New-Object System.Drawing.Size(1280, 720)
     $form.StartPosition = 'CenterScreen'
     $form.Font          = New-Object System.Drawing.Font('Segoe UI', 9)
