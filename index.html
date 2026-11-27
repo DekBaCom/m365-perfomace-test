@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M365 Performance Test</title>
+<meta name="description" content="PowerShell toolkit สำหรับหาสาเหตุเมื่อ Microsoft 365 ช้า: วัดเครือข่าย, บริการหลัง sign in, การเปิดแอป Office และสภาพเครื่อง พร้อมรายงาน HTML">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3b5a'/%3E%3Cpath d='M6 22 L12 14 L17 18 L26 8' stroke='%2367c1ff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/"><span class="logo" aria-hidden="true"></span>M365 Performance Test</a>
+  <nav id="nav">
+    <a href="#/" data-view="home">หน้าแรก</a>
+    <a href="#/check" data-view="check">ทดสอบจาก browser</a>
+    <a href="#/builder" data-view="builder">สร้างคำสั่ง</a>
+    <a href="#/manual" data-view="manual">คู่มือ</a>
+    <a href="#/download" data-view="download">ดาวน์โหลด</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============================ HOME ============================ -->
+<section class="view" id="view-home">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>หาสาเหตุเมื่อ Microsoft 365 ช้า<br><span>ในรายงานเดียว</span></h1>
+      <p>PowerShell toolkit สำหรับ Microsoft 365 Implementer วัดตั้งแต่เครือข่าย, บริการหลัง sign in, การเปิดแอป Office ไปจนถึงสภาพเครื่อง แล้วสรุปเป็น <b>Findings</b> ว่าน่าจะช้าเพราะอะไรและควรแก้อย่างไร</p>
+      <div class="btn-row">
+        <a class="btn primary" href="Test-M365Latency.ps1" download>⬇ ดาวน์โหลดสคริปต์หลัก</a>
+        <a class="btn" href="#/check">ทดสอบจาก browser ตอนนี้</a>
+        <a class="btn ghost" href="#/manual">อ่านคู่มือ</a>
+      </div>
+      <p class="muted small">ต้องใช้ Windows PowerShell 5.1 หรือ PowerShell 7 บน Windows ไม่ต้องเป็น local admin</p>
+    </div>
+    <figure class="hero-img">
+      <img src="docs/images/gui-results.png" alt="หน้าต่างหลักของสคริปต์ (ภาพจำลอง)">
+      <figcaption>ภาพจำลองหน้าต่างหลักที่วาดตามโค้ด ไม่ใช่ภาพหน้าจอจริง</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="section-title">สิ่งที่ตรวจได้</h2>
+  <div class="cards">
+    <div class="card c-net"><h3>[Network]</h3><p>DNS, TCP 443 และ HTTPS TTFB ผ่าน proxy ไปยัง endpoint หลักของ M365 และ Teams media ผ่าน UDP 3478</p></div>
+    <div class="card c-svc"><h3>[Service]</h3><p>งานจริงหลัง sign in ผ่าน Microsoft Graph: อ่าน inbox, SharePoint, Teams, OneDrive upload/download เป็น Mbps และ Service health</p></div>
+    <div class="card c-app"><h3>[App]</h3><p>เวลาเปิด Outlook, Word, Excel, PowerPoint, OneNote และ new Teams และเทียบกับ safe mode เพื่อดูผลของ add-in</p></div>
+    <div class="card c-diag"><h3>[Diagnostics]</h3><p>Office version, channel, add-in, OST, proxy, VPN, DNS, หมวด Optimize/Allow และ CPU, RAM, ดิสก์, Wi-Fi</p></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h2 class="section-title">หลังรันเสร็จ</h2>
+      <ul class="ticks">
+        <li><b>Findings อัตโนมัติ</b> พร้อมคำแนะนำ</li>
+        <li><b>Traceroute</b> เฉพาะ endpoint ที่ช้า</li>
+        <li><b>Baseline และ trend</b> เทียบกับการรันครั้งก่อนบนเครื่องเดียวกัน</li>
+        <li><b>Alert</b> ผ่าน Teams Workflows webhook และอีเมล</li>
+        <li><b>Support bundle</b> (zip) สำหรับแนบ ticket</li>
+        <li><b>Intune Remediations</b> และ Log Analytics สำหรับดูทั้งองค์กร</li>
+      </ul>
+      <a class="btn" href="samples/sample-report.html" target="_blank" rel="noopener">เปิดตัวอย่างรายงาน ↗</a>
+    </div>
+    <figure>
+      <img class="shadow" src="docs/images/report-overview.png" alt="ตัวอย่างรายงาน HTML">
+      <figcaption>รายงานจริงที่สคริปต์สร้าง (ข้อมูลจำลอง)</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="section-title">ขั้นตอนหาสาเหตุ</h2>
+  <figure><img class="shadow" src="docs/images/diagram-flow.png" alt="ขั้นตอนหาสาเหตุเมื่อ Microsoft 365 ช้า"></figure>
+
+  <div class="notice">
+    <b>สถานะการทดสอบ:</b> syntax, การวัด HTTPS ผ่าน proxy, background runspace, Findings, รายงาน, history และ support bundle ทดสอบบน PowerShell 7 แล้ว
+    ส่วน GUI, การเปิดแอป Office, registry/CIM/netsh และ Microsoft Graph กับ tenant จริง <b>ยังไม่ได้ทดสอบบน Windows</b> ให้ทดสอบบนเครื่องทดสอบก่อนใช้งานจริง
+  </div>
+</section>
+
+<!-- ============================ BROWSER CHECK ============================ -->
+<section class="view" id="view-check" hidden>
+  <h1>ทดสอบ latency เบื้องต้นจาก browser</h1>
+  <p>วัดเวลาที่ browser นี้ใช้ติดต่อ endpoint ของ Microsoft 365 ผ่านเครือข่ายและ proxy เดียวกับที่ผู้ใช้ใช้งาน ไม่ต้องติดตั้งอะไร</p>
+  <div class="notice warn">
+    ตัวเลขนี้<b>เป็นค่าประมาณ</b> browser ไม่เปิดให้เห็น DNS, TCP และ TLS แยกกัน และไม่สามารถทดสอบ UDP, การเปิดแอป Office, add-in หรือสภาพเครื่องได้
+    ถ้าต้องการหาสาเหตุจริงให้ใช้ <a href="#/download">สคริปต์ PowerShell</a>
+  </div>
+
+  <div class="form-row">
+    <label>Tenant (ไม่บังคับ) <input id="ck-tenant" placeholder="contoso" autocomplete="off"></label>
+    <label>จำนวนครั้ง <select id="ck-samples"><option>3</option><option selected>5</option><option>10</option></select></label>
+    <button class="btn primary" id="ck-run">เริ่มทดสอบ</button>
+    <button class="btn" id="ck-copy" disabled>คัดลอกผล</button>
+    <button class="btn" id="ck-csv" disabled>ดาวน์โหลด CSV</button>
+  </div>
+  <p class="muted small" id="ck-status">พร้อมทดสอบ</p>
+
+  <div class="table-wrap">
+    <table class="results" id="ck-table">
+      <thead><tr><th>Service</th><th>Endpoint</th><th class="num">ครั้งแรก (ms)</th><th class="num">เฉลี่ยหลังจากนั้น (ms)</th><th class="num">ต่ำสุด / สูงสุด</th><th class="num">ล้มเหลว</th><th>สถานะ</th><th class="bar-col">เทียบกัน</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <details class="help">
+    <summary>อ่านผลอย่างไร</summary>
+    <ul>
+      <li><b>ครั้งแรก</b> รวมเวลา DNS, TCP และ TLS handshake (connection ใหม่)</li>
+      <li><b>เฉลี่ยหลังจากนั้น</b> มักใช้ connection เดิม จึงใกล้เคียงกับ round trip ของเครือข่าย ใช้ค่านี้ตัดสินสถานะ: OK &lt; 300 ms, WARN ≥ 300 ms, CRIT ≥ 800 ms (เกณฑ์เดียวกับสคริปต์)</li>
+      <li><b>DOWN</b> คือ browser ติดต่อไม่ได้เลย อาจถูก firewall, proxy หรือ extension บล็อก</li>
+      <li>ถ้า <b>ครั้งแรก</b> สูงกว่า <b>เฉลี่ยหลังจากนั้น</b> มาก ปัญหามักอยู่ที่ DNS, proxy หรือ SSL inspection ให้รันสคริปต์เพื่อดูรายละเอียดแยกส่วน</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============================ BUILDER ============================ -->
+<section class="view" id="view-builder" hidden>
+  <h1>สร้างคำสั่ง PowerShell</h1>
+  <p>เลือกการทดสอบและตัวเลือก แล้วคัดลอกคำสั่งไปรันในโฟลเดอร์ที่วาง <code>Test-M365Latency.ps1</code></p>
+
+  <div class="builder">
+    <div class="panel">
+      <h3>โหมด</h3>
+      <label class="radio"><input type="radio" name="mode" value="gui" checked> GUI (เลือกเทสในหน้าต่าง)</label>
+      <label class="radio"><input type="radio" name="mode" value="headless"> Headless (ไม่มีหน้าต่าง เหมาะกับ Task Scheduler)</label>
+
+      <h3>ทั่วไป</h3>
+      <div class="grid2">
+        <label>Tenant <input id="b-tenant" placeholder="contoso"></label>
+        <label>Samples <input id="b-samples" type="number" min="1" max="20" value="3"></label>
+      </div>
+
+      <div id="b-headless-only">
+        <h3>เลือกเทส (headless)</h3>
+        <p class="muted small">ไม่เลือกเลย = ค่าเริ่มต้น ([Network] + [Diagnostics] และ [Service] เมื่อ sign in)</p>
+        <div id="b-tests" class="tests"></div>
+        <h3>Sign in</h3>
+        <label class="chk"><input type="checkbox" id="b-signin"> -SignIn (จำเป็นสำหรับ [Service])</label>
+        <label class="chk"><input type="checkbox" id="b-device"> -UseDeviceCode (ไม่มี browser)</label>
+        <label class="chk"><input type="checkbox" id="b-bundle"> -SupportBundle</label>
+      </div>
+
+      <h3>ตัวเลือก</h3>
+      <label class="chk"><input type="checkbox" id="b-safe"> -CompareSafeMode (เทียบเวลาเปิดแอปกับ safe mode)</label>
+      <label class="chk"><input type="checkbox" id="b-trace"> -TraceSlow (traceroute endpoint ที่ช้า)</label>
+
+      <h3>Alert</h3>
+      <label>Teams Workflows webhook URL <input id="b-webhook" placeholder="https://..."></label>
+      <label>อีเมลผู้รับ <input id="b-email" placeholder="it-support@contoso.com"></label>
+      <label>ระดับ <select id="b-level"><option>CRIT</option><option>WARN</option></select></label>
+
+      <details>
+        <summary>เกณฑ์และที่เก็บไฟล์</summary>
+        <div class="grid2">
+          <label>WarnMs <input id="b-warn" type="number" placeholder="300"></label>
+          <label>CritMs <input id="b-crit" type="number" placeholder="800"></label>
+          <label>PerfWarnMs <input id="b-pwarn" type="number" placeholder="1000"></label>
+          <label>PerfCritMs <input id="b-pcrit" type="number" placeholder="3000"></label>
+          <label>AppWarnMs <input id="b-awarn" type="number" placeholder="3000"></label>
+          <label>AppCritMs <input id="b-acrit" type="number" placeholder="8000"></label>
+          <label>TransferSizeMB <input id="b-size" type="number" placeholder="4"></label>
+          <label>OutputPath <input id="b-out" placeholder="C:\Reports\M365"></label>
+        </div>
+      </details>
+
+      <h3>ตั้งเวลา</h3>
+      <label class="chk"><input type="checkbox" id="b-sched"> สร้างคำสั่ง Task Scheduler (ใช้กับ headless)</label>
+      <div class="grid2">
+        <label>ทุกกี่ชั่วโมง <input id="b-hours" type="number" min="1" value="1"></label>
+        <label>ตำแหน่งสคริปต์ <input id="b-path" value="C:\Tools\m365-performance-test"></label>
+      </div>
+    </div>
+
+    <div class="panel output">
+      <h3>คำสั่ง</h3>
+      <pre id="b-cmd"></pre>
+      <button class="btn primary" data-copy="b-cmd">คัดลอกคำสั่ง</button>
+      <div id="b-sched-wrap" hidden>
+        <h3>Task Scheduler</h3>
+        <pre id="b-sched-cmd"></pre>
+        <button class="btn" data-copy="b-sched-cmd">คัดลอก</button>
+      </div>
+      <div id="b-notes" class="notes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MANUAL ============================ -->
+<section class="view" id="view-manual" hidden>
+  <div class="manual-layout">
+    <aside id="manual-toc" class="toc"></aside>
+    <article id="manual-body" class="markdown"><p class="muted">กำลังโหลดคู่มือ ...</p></article>
+  </div>
+</section>
+
+<!-- ============================ DOWNLOAD ============================ -->
+<section class="view" id="view-download" hidden>
+  <h1>ดาวน์โหลด</h1>
+  <div class="dl-list">
+    <div class="dl">
+      <div><h3>Test-M365Latency.ps1</h3><p>สคริปต์หลัก: GUI, headless, รายงาน HTML, Findings, history, alert, support bundle</p><code class="muted small" id="size-main"></code></div>
+      <a class="btn primary" href="Test-M365Latency.ps1" download>⬇ ดาวน์โหลด</a>
+    </div>
+    <div class="dl">
+      <div><h3>Intune-Detect-M365Latency.ps1</h3><p>สคริปต์แบบเบาสำหรับ Intune Remediations และ Log Analytics</p><code class="muted small" id="size-intune"></code></div>
+      <a class="btn primary" href="Intune-Detect-M365Latency.ps1" download>⬇ ดาวน์โหลด</a>
+    </div>
+    <div class="dl">
+      <div><h3>ทั้งชุด (.zip)</h3><p>สคริปต์ทั้งหมด คู่มือ รูป และตัวอย่างรายงาน จาก GitHub</p></div>
+      <a class="btn" id="zip-link" href="https://github.com/DekBaCom/m365-performance-test/archive/refs/heads/main.zip">⬇ ZIP</a>
+    </div>
+    <div class="dl">
+      <div><h3>ตัวอย่างรายงาน</h3><p>รายงาน HTML ที่สคริปต์สร้าง (ข้อมูลจำลอง)</p></div>
+      <a class="btn" href="samples/sample-report.html" target="_blank" rel="noopener">เปิด ↗</a>
+    </div>
+  </div>
+
+  <h2 class="section-title">หลังดาวน์โหลด</h2>
+  <ol class="steps">
+    <li>วางไฟล์ไว้ในโฟลเดอร์ เช่น <code>C:\Tools\m365-performance-test</code></li>
+    <li>ปลดบล็อกไฟล์ที่ดาวน์โหลดมา:<pre>Get-ChildItem C:\Tools\m365-performance-test -Filter *.ps1 | Unblock-File</pre></li>
+    <li>(ถ้าจะใช้เทส [Service]) ติดตั้ง module:<pre>Install-Module Microsoft.Graph.Authentication -Scope CurrentUser</pre></li>
+    <li>เปิด GUI:<pre>powershell.exe -ExecutionPolicy Bypass -File .\Test-M365Latency.ps1 -TenantName contoso</pre></li>
+    <li>หรือใช้ <a href="#/builder">ตัวช่วยสร้างคำสั่ง</a> และอ่านรายละเอียดใน <a href="#/manual">คู่มือ</a></li>
+  </ol>
+  <div class="notice">ตรวจสอบสคริปต์ก่อนรันทุกครั้ง: ดูโค้ดได้ที่ <a id="repo-link" href="https://github.com/DekBaCom/m365-performance-test">GitHub repository</a></div>
+</section>
+</main>
+
+<footer>
+  <span>M365 Performance Test</span>
+  <span>·</span>
+  <a id="footer-repo" href="https://github.com/DekBaCom/m365-performance-test">GitHub</a>
+  <span>·</span>
+  <span class="muted">ผลวัดสะท้อนเส้นทางของเครื่องที่ทดสอบ ไม่ใช่ SLA ของ Microsoft</span>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="assets/marked.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

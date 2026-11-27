@@ -4,6 +4,8 @@ PowerShell tool สำหรับ Microsoft 365 Implementer ใช้หาส�
 วัดตั้งแต่เครือข่าย, บริการ M365 หลัง sign in, การเปิดแอป Office ไปจนถึงสภาพเครื่อง แล้วสรุปเป็นรายงาน HTML
 พร้อม **Findings** ที่บอกว่าน่าจะช้าเพราะอะไรและควรแก้อย่างไร
 
+🌐 **เว็บแอป: https://dekbacom.github.io/m365-performance-test/** (ดาวน์โหลดสคริปต์, ทดสอบ latency จาก browser, สร้างคำสั่ง, คู่มือ)
+
 📘 **คู่มือฉบับเต็ม (มีรูปประกอบ): [docs/MANUAL.md](docs/MANUAL.md)**
 
 ![หน้าต่างหลัก (ภาพจำลองจากโค้ด)](docs/images/gui-results.png)
@@ -16,6 +18,7 @@ PowerShell tool สำหรับ Microsoft 365 Implementer ใช้หาส�
 | [`Intune-Detect-M365Latency.ps1`](Intune-Detect-M365Latency.ps1) | สคริปต์แบบเบาสำหรับ Intune Remediations ส่งเข้า Log Analytics ได้ |
 | [`docs/MANUAL.md`](docs/MANUAL.md) | คู่มือการใช้งานภาษาไทย |
 | [`samples/sample-report.html`](samples/sample-report.html) | ตัวอย่างรายงาน (ข้อมูลจำลอง) |
+| [`index.html`](index.html), [`assets/`](assets) | เว็บแอปสำหรับ GitHub Pages (static ไม่มี backend) |
 
 ## ความสามารถหลัก
 
@@ -48,3 +51,17 @@ powershell.exe -ExecutionPolicy Bypass -File .\Test-M365Latency.ps1 -TenantName 
 | GUI, การเปิดแอป Office, registry/CIM/netsh, Graph และ tenant จริง | ⚠️ **ยังไม่ได้ทดสอบบน Windows / tenant จริง** |
 
 ให้ทดสอบบนเครื่องทดสอบก่อนใช้งานจริง ตามหัวข้อ [การทดสอบก่อนใช้งานจริง](docs/MANUAL.md#การทดสอบก่อนใช้งานจริง) ในคู่มือ
+
+## เว็บแอป (GitHub Pages)
+
+เว็บแอปเป็นไฟล์ static ทั้งหมด ไม่มี backend และไม่เก็บข้อมูลใดๆ
+
+| หน้า | ทำอะไร |
+|---|---|
+| หน้าแรก | ภาพรวม, ปุ่มดาวน์โหลด, ตัวอย่างรายงาน |
+| ทดสอบจาก browser | วัด latency โดยประมาณไปยัง endpoint ของ M365 จาก browser (ไม่ใช่การวัดละเอียดแบบสคริปต์) คัดลอกผลหรือดาวน์โหลด CSV ได้ |
+| สร้างคำสั่ง | เลือกเทสและตัวเลือก แล้วได้คำสั่ง PowerShell และคำสั่ง Task Scheduler |
+| คู่มือ | แสดง `docs/MANUAL.md` พร้อมสารบัญด้านข้าง |
+| ดาวน์โหลด | ดาวน์โหลดสคริปต์แต่ละไฟล์หรือทั้งชุด (zip) |
+
+**เปิดใช้งาน**: Settings > Pages > Build and deployment > Source: **Deploy from a branch** > Branch: **main** / **(root)** > Save
