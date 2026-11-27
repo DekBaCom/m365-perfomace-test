@@ -4,7 +4,7 @@ PowerShell tool สำหรับ Microsoft 365 Implementer ใช้หาส�
 วัดตั้งแต่เครือข่าย, บริการ M365 หลัง sign in, การเปิดแอป Office ไปจนถึงสภาพเครื่อง แล้วสรุปเป็นรายงาน HTML
 พร้อม **Findings** ที่บอกว่าน่าจะช้าเพราะอะไรและควรแก้อย่างไร
 
-🌐 **เว็บแอป: https://dekbacom.github.io/m365-performance-test/** (ดาวน์โหลดสคริปต์, ทดสอบ latency จาก browser, สร้างคำสั่ง, คู่มือ)
+🌐 **เว็บแอป: https://dekbacom.github.io/m365-perfomace-test/** (ดาวน์โหลดสคริปต์, ทดสอบ latency จาก browser, สร้างคำสั่ง, คู่มือ)
 
 📘 **คู่มือฉบับเต็ม (มีรูปประกอบ): [docs/MANUAL.md](docs/MANUAL.md)**
 

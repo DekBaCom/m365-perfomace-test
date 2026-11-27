@@ -38,7 +38,7 @@
 
   // Repository links follow the GitHub Pages address (owner.github.io/repo)
   (function setRepoLinks() {
-    let owner = 'DekBaCom', repo = 'm365-performance-test';
+    let owner = 'DekBaCom', repo = 'm365-perfomace-test';
     if (location.hostname.endsWith('.github.io')) {
       owner = location.hostname.split('.')[0];
       const first = location.pathname.split('/').filter(Boolean)[0];
