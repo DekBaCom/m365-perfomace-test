@@ -1,0 +1,4 @@
+*.zip
+history.csv
+m365-endpoints-cache.json
+M365-Latency-*.html
